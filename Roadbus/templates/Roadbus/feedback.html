@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+    <link rel="stylesheet" href="{%static 'Roadbus/css/feedback.css' %}" />
+    <link rel="stylesheet" href="{%static 'Roadbus/css/nav.css' %}" />
+</head>
+    <body>
+        <nav class="header">
+            <div class="container">
+                <ul class="navlist">
+                    <li class="navitems"> <a href="">Roadbus</a></li>
+                    <li class="navitems"> <a href="{% url 'home' %}">Home</a></li>
+                    <li class="navitems"> <a href="{% url 'search' %}">Search</a></li>
+                    <li class="navitems"> <a href="{% url 'reservation' %}">Reservation</a></li>
+                    <li class="navitems"> <a href="{% url 'seebookings' %}">Your Bookings</a></li>
+                    <li class="navitems"> <a href="{% url 'feedback' %}"> Feedback</a></li>
+                    <li class="navitems"> <a href="{% url 'logout' %}">Logout</a></li>
+                </ul>
+    
+            </div>
+        </nav>
+        <div class="container">
+            <h1 >Feedback </h1>
+            <form action="{% url 'feedback' %}" method="post">
+                {% csrf_token %}
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                
+                <label for="feedback">Feedback:</label>
+                <input type="textarea" id="feedback" name="feedback" required>
+    
+                <input type="submit" value="Share Your Feedback">
+            
+            </form>
+        </div>
+    </body>
+</html>

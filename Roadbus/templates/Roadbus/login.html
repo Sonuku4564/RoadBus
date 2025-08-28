@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'Roadbus/css/style.css'%}">
+</head>
+<body>
+    <h1 style="color: #F79327"> Welcome to Login page </h1>
+
+    <div class="container">
+        
+        <form action="{% url 'login' %}" method="post">
+            {% csrf_token %}
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" placeholder="try" required>
+             
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="try@0147"required>
+            
+            <input type="submit" value="Login">
+
+            <p> Create an Account <a href="{% url 'register'%}">Signup</a></p>
+        </form>
+    </div>
+</body>
+</html>

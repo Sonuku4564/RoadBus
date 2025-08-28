@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Roadbus/css/seebook.css' %}">
+    <title>Available Buses</title>
+</head>
+<body>
+<div class="container">
+    <h1>Available Buses</h1>
+    <table class="table table-striped" style="background-color: white;">
+        <thead class="thead-dark">
+            <tr>
+                <th>Origin</th>
+                <th>Destination</th>
+                <th>Departure Time</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for bus in buses %}
+                <tr>
+                    <td>{{ bus.origin }}</td>
+                    <td>{{ bus.destination }}</td>
+                    <td>{{ bus.departuretime }}</td>
+                    <td>{{ bus.price }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="container">
+       
+        <button type="submit"> <a href="{% url 'reservation'%}"  > Book Now </a></a></button>
+       
+    </div>
+</div>
+</body>
+</html>

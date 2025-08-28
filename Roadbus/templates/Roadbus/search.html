@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+{%load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'Roadbus/css/search.css' %}"> 
+    <link rel="stylesheet" href="{% static 'Roadbus/css/nav.css' %}"> 
+    <title>Find Bus</title>
+</head>
+<body>
+    <nav class="header">
+        <div class="container">
+            <ul class="navlist">
+                <li class="navitems"> <a href="">Roadbus</a></li>
+                <li class="navitems"> <a href="{% url 'home' %}">Home</a></li>
+                <li class="navitems"> <a href="{% url 'search' %}">Search</a></li>
+                <li class="navitems"> <a href="{% url 'reservation' %}">Reservation</a></li>
+                <li class="navitems"> <a href="{% url 'seebookings' %}">Your Bookings</a></li>
+                <li class="navitems"> <a href="{% url 'feedback' %}"> Feedback</a></li>
+                <li class="navitems"> <a href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+
+        </div>
+    </nav>
+  
+    <div class="container">
+        <h1> Find Bus</h1>
+        <form action="{% url 'search' %}" method="post">
+            {% csrf_token %}
+            <label for="username">Origin:</label>
+            <input type="text" id="origin" name="origin" placeholder="Mumbai" required>
+            
+            <label for="email">Destination:</label>
+            <input type="text" id="destination" name="destination" placeholder="Pune / Nagpur" required>
+    
+            <input type="submit" value="Find">
+        </form>
+    </div>
+</body>
+    
+</html>

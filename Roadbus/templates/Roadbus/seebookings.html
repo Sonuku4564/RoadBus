@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Roadbus/css/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'Roadbus/css/seebook.css' %}">
+    
+    <title> Total Bookings</title>
+</head>
+<body>
+    <nav class="header">
+        <div class="topcontainer">
+            <ul class="navlist">
+                <li class="navitems"> <a href="">Roadbus</a></li>
+                <li class="navitems"> <a href="{% url 'home' %}">Home</a></li>
+                <li class="navitems"> <a href="{% url 'search' %}">Search</a></li>
+                <li class="navitems"> <a href="{% url 'reservation' %}">Reservation</a></li>
+                <li class="navitems"> <a href="{% url 'seebookings' %}">Your Bookings</a></li>
+                <li class="navitems"> <a href="{% url 'feedback' %}"> Feedback</a></li>
+                <li class="navitems"> <a href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+
+        </div>
+    </nav>
+    <div class="container">
+        <h1> Total Bookings </h1>
+        <table class="table table-striped" style="background-color: white;">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.username }}</td>
+                        <td>{{ booking.email }}</td>
+                        <td>{{ booking.origin }}</td>
+                        <td>{{ booking.destination }}</td>
+                        <td>{{ booking.date }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
